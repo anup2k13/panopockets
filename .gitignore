@@ -1,0 +1,56 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend (ui/)
+node_modules/
+ui/node_modules/
+ui/dist/
+ui/.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local runtime state, encrypted vaults, logs & keys (NEVER commit)
+.panopockets/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+*.key
+*.pem
+*.sig
+.env
+.env.*
+!.env.example
+logs/
+*.log
+tmp/
+.copilot/
+.workiq/
+
+# Signed dev bundles / sandbox artifacts generated at runtime
+.sandbox_state/
+control_plane_state/
