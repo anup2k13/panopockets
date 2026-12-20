@@ -65,9 +65,9 @@
 
 ---
 
-## 4. Open Decisions Handed Back to Project Owner
+## 4. Final Owner Sign-Off (Confirmed — 2026-12-20)
 
-Before starting Phase 0 / Phase 1 implementation, confirm:
-1. **Option C vs. Option B** for local orchestration (default in [`PLAN.md`](PLAN.md): **Option C**).
-2. **Explicit workspace folder + per-turn drag-and-drop** (replacing ambient `~/Documents`, `~/Desktop`, `~/Downloads` mounts).
-3. **Approval of the Hardened v1 PoC Scope** (polling-only tiered Workfront sync, AES-GCM + ephemeral `:memory:` FTS5 + Forensic Canary CI Gate, TUF-Lite, 3-point escalation gate, read-only live corporate actions with mock HITL testing).
+All three open architectural decisions were confirmed by the project owner to lock [`PLAN.md`](PLAN.md) before starting implementation in a subsequent session:
+1. **Local Runtime:** **Option C confirmed** (thin deterministic LangGraph shell + bounded `CopilotClient(mode="empty")` worker behind `LocalAgentRuntime`, with 1-line Option A Legal fallback).
+2. **Local Files Scope:** **Confirmed** — explicit `~/PanoPockets Workspace/` + per-turn drag-and-drop attachments (ambient `~/Documents`, `~/Desktop`, `~/Downloads` dropped).
+3. **Hardened v1 PoC Scope:** **Confirmed** — polling-only tiered Workfront sync (no Event Subscriptions), AES-GCM + ephemeral `:memory:` FTS5 + Forensic Canary CI Gate, TUF-Lite, 3-point escalation consent gate, read-only live corporate actions with mock HITL testing, and complete office integration docs.

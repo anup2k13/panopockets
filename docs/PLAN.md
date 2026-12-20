@@ -2,7 +2,12 @@
 
 **Version:** 1.0 (Post-Deliberation Hardened Consensus Blueprint)  
 **Target Environment:** Personal macOS Laptop PoC (100% synthetic data) → Enterprise Office Laptop Integration (macOS & Windows)  
-**Status:** Ready for sign-off & Phase 0 execution
+**Status:** **CONFIRMED & LOCKED (2026-12-20)** — Ready to execute starting at **Phase 0** in a future build session.
+
+> **Confirmed Owner Sign-Off Decisions:**
+> 1. **Local Runtime:** **Option C** locked in (thin deterministic LangGraph outer state-machine + bounded `CopilotClient(mode="empty")` turns behind `LocalAgentRuntime`, reusing `deepagents` `CompositeBackend`/`FilesystemPermission` as VFS library only; 1-line `policy.yaml` fallback to Option A `CorporateGatewayRuntime`).
+> 2. **Local Files Scope:** Explicit user-selected workspace (`~/PanoPockets Workspace/`, symlink-canonicalized, read-only default) + per-turn drag-and-drop file attachments (tagged untrusted); ambient `~/Documents`, `~/Desktop`, `~/Downloads` mounts dropped.
+> 3. **Hardened v1 PoC Scope:** Polling-only tiered Workfront sync (Event Subscriptions NOT enabled), AES-256-GCM SQLite blobs + checkpoints + ephemeral `:memory:` FTS5 + Forensic Canary CI Gate, TUF-Lite signed bundles, authenticated IPC, mandatory 3-point Main DeepAgent escalation consent gate, read-only live corporate connectors (mock HITL approval testing), and exhaustive office integration docs.
 
 ---
 
@@ -552,8 +557,7 @@ Every mock server exposes admin control endpoints exercised by automated `tests/
 ### Phase 0 — Gate-0 Feasibility Spike & Toolchain Bootstrap (Day 1)
 - **Deliverables:**
   - Recreate clean hardened `pyproject.toml`, `.venv` via `uv`, and `ui/package.json` (verifying `@a2ui/react` + `@a2ui/web_core` version compatibility & Vite build).
-  - Run `scripts/spike_copilot_sdk.py` verifying `CopilotClient(mode="empty")` isolation (0 built-in tools), tool-call correlation, latency, cancellation, and session transcript cleanup.
-  - Lock final choice on Option C vs. Option B (per user sign-off).
+  - Run `scripts/spike_copilot_sdk.py` verifying `CopilotClient(mode="empty")` isolation (0 built-in tools), tool-call correlation, latency, cancellation, and session transcript cleanup for the locked **Option C** architecture.
 - **Exit Gate:** Spike passes all 5 checks (or documents exact runtime findings before Phase 5).
 
 ### Phase 1 — Domain Models, 10 Hexagonal Ports & TUF-Lite Control Plane
