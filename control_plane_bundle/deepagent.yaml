@@ -1,0 +1,35 @@
+schema_version: "1.0"
+tenant_id: acme-synth
+environment: sandbox
+
+remote_deepagent:
+  endpoint_url: "http://127.0.0.1:8793"
+  auth_mode: service_own_auth
+  forward_copilot_tokens: false
+  forward_workiq_tokens: false
+  resumable_streams: true
+  resume_header: "Last-Event-ID"
+  connect_timeout_seconds: 10
+  stream_idle_timeout_seconds: 90
+  max_reconnect_attempts: 3
+
+attribution_claim:
+  required_fields:
+    - issuer
+    - tenant_id
+    - subject_oid
+    - payload_sha256
+    - envelope_id
+  sign_claim: true
+
+privacy_contract:
+  max_envelope_bytes: 16384
+  max_sources: 20
+  max_excerpt_bytes_per_source: 2048
+  require_explicit_user_consent: true
+  require_fresh_consent_on_taint: true
+  blocked_classifications:
+    - confidential
+    - restricted
+  require_vendor_no_training_attestation: true
+  retention_days_max: 7

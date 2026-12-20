@@ -1,0 +1,81 @@
+schema_version: "1.0"
+tenant_id: acme-synth
+environment: sandbox
+
+local_runtime:
+  # Default: Option C (thin deterministic LangGraph shell + bounded CopilotClient(mode="empty")).
+  # 1-line Legal fallback: switch provider to "corporate_gateway" (Option A).
+  provider: copilot_empty
+  turn_timeout_seconds: 60
+  max_tool_calls_per_turn: 8
+  copilot_mode: empty
+  allow_ambient_tools: false
+  purge_ephemeral_sessions: true
+
+control_plane:
+  timestamp_max_age_hours: 24
+  offline_grace_lease_hours: 72
+  on_expired: read_only_offline
+  reject_rollback: true
+  require_exact_file_manifest: true
+
+workspace:
+  default_directory_name: PanoPockets Workspace
+  read_only_default: true
+  allow_ambient_home_mounts: false
+  forbidden_mounts:
+    - "~/Documents"
+    - "~/Desktop"
+    - "~/Downloads"
+  max_file_size_bytes: 10485760
+  resolve_realpath: true
+  excluded_globs:
+    - "**/.env*"
+    - "**/*.pem"
+    - "**/*.key"
+    - "**/*.p12"
+    - "**/id_rsa*"
+    - "**/credentials*"
+    - "**/.git/**"
+
+dlp:
+  blocked_outbound_classifications:
+    - confidential
+    - restricted
+  secret_patterns:
+    - "(?i)(bearer|token|api[_-]?key|secret|password)\\s*[:=]\\s*['\"]?[A-Za-z0-9._\\-/+=]{16,}"
+    - "-----BEGIN [A-Z ]*PRIVATE KEY-----"
+    - "ghp_[A-Za-z0-9]{20,}"
+    - "sk-[A-Za-z0-9]{20,}"
+  pii_redaction:
+    redact_ssn: true
+    redact_credit_card: true
+    redact_personal_phone: false
+
+hitl:
+  intent_ttl_seconds: 300
+  require_csprng_nonce: true
+  require_params_sha256: true
+  single_use_only: true
+  always_confirm_on_taint: true
+  v1_live_mutations_enabled: false
+  allowed_mock_action_types:
+    - mock_update_task_status
+    - mock_add_task_comment
+    - mock_approve_workfront_item
+
+escalation:
+  max_envelope_bytes: 16384
+  always_require_consent_card: true
+  always_require_fresh_consent_on_taint: true
+  allow_full_email_bodies: false
+
+a2ui:
+  send_data_model_default: false
+  allow_remote_images: false
+  max_component_depth: 12
+  max_component_count: 250
+  allowed_link_origins:
+    - "https://workfront.acme-synth.example"
+    - "https://sharepoint.acme-synth.example"
+    - "http://127.0.0.1"

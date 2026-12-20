@@ -1,0 +1,48 @@
+schema_version: "1.0"
+tenant_id: acme-synth
+environment: sandbox
+
+automation_auth:
+  issuer: "https://auth.acme-synth.example"
+  token_endpoint: "http://127.0.0.1:8791/oauth/token"
+  revoke_endpoint: "http://127.0.0.1:8791/oauth/revoke"
+  token_ttl_seconds: 900
+  refresh_skew_seconds: 60
+  long_lived_service_keys_allowed: false
+
+delegated_scopes:
+  workfront:
+    audience: "workfront-api"
+    scopes:
+      - "workfront:read:projects"
+      - "workfront:read:tasks"
+      - "workfront:read:issues"
+      - "workfront:read:approvals"
+      - "workfront:read:notes"
+      - "workfront:read:metadata"
+  workiq:
+    audience: "m365-workiq"
+    scopes:
+      - "workiq:read:mail"
+      - "workiq:read:calendar"
+      - "workiq:read:teams"
+      - "workiq:read:files"
+
+identity_binding:
+  opaque_principal_algorithm: "hmac-sha256-24"
+  require_matching_entra_tenant: true
+  require_verified_github_enterprise: false
+  forbidden_ambient_env_vars:
+    - GITHUB_TOKEN
+    - GH_TOKEN
+    - GITHUB_PAT
+    - OPENAI_API_KEY
+    - ANTHROPIC_API_KEY
+    - AZURE_OPENAI_API_KEY
+
+allowed_hosts:
+  - "auth.acme-synth.example"
+  - "workfront.acme-synth.example"
+  - "sharepoint.acme-synth.example"
+  - "127.0.0.1"
+  - "localhost"

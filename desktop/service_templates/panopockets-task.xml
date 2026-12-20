@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PanoPockets Always-On Local Daemon — Windows Task Scheduler XML template.
+
+  Import per-user (LeastPrivilege, interactive logon token — NEVER SYSTEM/Admin):
+    schtasks /Create /TN "PanoPockets\LocalDaemon" /XML "panopockets-task.xml"
+
+  Note: Stored as UTF-8 so cross-platform CI XML validators parse cleanly. On
+  legacy Windows builds where `schtasks /XML` requires UTF-16 LE with BOM,
+  re-encode at install time (e.g., PowerShell `Get-Content -Encoding UTF8 |
+  Set-Content -Encoding Unicode`) and update the XML encoding declaration.
+  Before importing, replace:
+    __PANOPOCKETS_EXE__   Absolute path to signed panopockets.exe
+    __WORKING_DIR__       e.g., C:\Users\alice\.panopockets
+    __USER_SID__          Target user account (DOMAIN\username or SID)
+
+  Security invariants:
+    - Runs with RunLevel=LeastPrivilege and LogonType=InteractiveToken so DPAPI
+      Credential Manager and user vault stay strictly isolated per user.
+    - ZERO secrets or IPC bearer tokens in command-line Arguments.
+    - MultipleInstancesPolicy=IgnoreNew enforces single-instance daemon semantics.
+    - RunOnlyIfNetworkAvailable=false lets the daemon serve Read-Only Offline
+      Mode when disconnected.
+-->
+<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Author>PanoPockets Enterprise Deployment</Author>
+    <Description>Starts the PanoPockets always-on personal AI daemon for the logged-in user (strictly user-isolated, least privilege, encrypted local vault).</Description>
+    <URI>\PanoPockets\LocalDaemon</URI>
+  </RegistrationInfo>
+
+  <Triggers>
+    <LogonTrigger>
+      <Enabled>true</Enabled>
+      <Delay>PT10S</Delay>
+      <UserId>__USER_SID__</UserId>
+    </LogonTrigger>
+  </Triggers>
+
+  <Principals>
+    <Principal id="Author">
+      <UserId>__USER_SID__</UserId>
+      <LogonType>InteractiveToken</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <AllowHardTerminate>true</AllowHardTerminate>
+    <!-- Catch up after sleep/missed logon trigger; daemon coalesces missed sync ticks. -->
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <!-- Allow launch offline so cached encrypted vault opens in Read-Only Offline Mode. -->
+    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>
+    <IdleSettings>
+      <StopOnIdleEnd>false</StopOnIdleEnd>
+      <RestartOnIdle>false</RestartOnIdle>
+    </IdleSettings>
+    <AllowStartOnDemand>true</AllowStartOnDemand>
+    <Enabled>true</Enabled>
+    <Hidden>false</Hidden>
+    <RunOnlyIfIdle>false</RunOnlyIfIdle>
+    <DisallowStartOnRemoteAppSession>false</DisallowStartOnRemoteAppSession>
+    <UseUnifiedSchedulingEngine>true</UseUnifiedSchedulingEngine>
+    <WakeToRun>false</WakeToRun>
+    <!-- Run indefinitely while the user session is active. -->
+    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>
+    <Priority>6</Priority>
+    <RestartOnFailure>
+      <Interval>PT1M</Interval>
+      <Count>5</Count>
+    </RestartOnFailure>
+  </Settings>
+
+  <Actions Context="Author">
+    <Exec>
+      <Command>__PANOPOCKETS_EXE__</Command>
+      <Arguments>daemon run --service windows-task</Arguments>
+      <WorkingDirectory>__WORKING_DIR__</WorkingDirectory>
+    </Exec>
+  </Actions>
+</Task>

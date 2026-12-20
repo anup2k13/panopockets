@@ -1,0 +1,58 @@
+schema_version: "1.0"
+tenant_id: acme-synth
+environment: sandbox
+
+workfront:
+  enabled: true
+  mode: polling_only
+  event_subscriptions_enabled: false
+  base_url: "http://127.0.0.1:8792"
+  max_concurrent_requests: 1
+  page_limit: 2000
+  delta_overlap_seconds: 120
+  jitter_ratio: 0.15
+  small_dataset_tombstone_threshold: 500
+  daily_reconcile_enabled: true
+  honor_retry_after: true
+  max_backoff_seconds: 300
+  fleet_change_detector:
+    enabled: false
+    endpoint_url: null
+
+workiq_mcp:
+  enabled: true
+  read_only: true
+  # Runtime `npx -y @microsoft/workiq mcp` is strictly BANNED.
+  allow_npx_download: false
+  launch_mode: pinned_stdio
+  pinned_package: "@microsoft/workiq"
+  pinned_version: "0.0.0-sandbox"
+  pinned_artifact_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+  proxy_policy:
+    allowed_tools:
+      - get_schema
+      - fetch
+      - ask
+    blocked_tools:
+      - create_entity
+      - update_entity
+      - delete_entity
+      - do_action
+      - call_function
+    allowed_odata_collections:
+      - messages
+      - events
+      - chats
+      - driveItems
+      - sites
+      - people
+    max_top: 25
+    max_select_fields: 12
+    max_response_bytes: 32768
+    detect_error_in_200: true
+    tag_all_responses_untrusted: true
+
+slack:
+  enabled: false
+  read_only: true
+  allowed_channels: []

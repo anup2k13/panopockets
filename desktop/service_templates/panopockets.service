@@ -1,0 +1,53 @@
+# PanoPockets Always-On Local Daemon — Linux systemd user unit template.
+#
+# Install per-user to:
+#   ~/.config/systemd/user/panopockets.service
+#
+# Enable and start:
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now panopockets.service
+#
+# Optional enterprise environment file (NO IPC tokens or user secrets; only
+# corporate TLS CA / proxy vars delivered by IT configuration management):
+#   ~/.config/panopockets/env
+#     NODE_EXTRA_CA_CERTS=/etc/pki/ca-trust/source/anchors/corp-root-ca.pem
+#     NO_PROXY=127.0.0.1,localhost,::1
+#
+# Security invariants:
+#   - Runs strictly as the unprivileged desktop user (never root).
+#   - UMask=0077 ensures sockets, SQLite WAL files & logs stay owner-only.
+#   - ZERO secrets or IPC bearer tokens on ExecStart command line.
+
+[Unit]
+Description=PanoPockets Enterprise Personal AI Daemon
+Documentation=https://internal.example/panopockets/docs/OFFICE_INTEGRATION_GUIDE
+After=network-online.target graphical-session.target
+Wants=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.panopockets
+ExecStart=%h/.local/bin/panopockets daemon run --service systemd
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+KillMode=mixed
+UMask=0077
+
+# Unprivileged hardening flags compatible with systemd --user managers.
+NoNewPrivileges=yes
+LimitNOFILE=4096
+
+Environment=PYTHONUNBUFFERED=1
+Environment=PANOPOCKETS_SERVICE_MODE=systemd
+Environment=PANOPOCKETS_UDS_ENABLED=1
+EnvironmentFile=-%h/.config/panopockets/env
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=panopockets-daemon
+
+[Install]
+WantedBy=default.target

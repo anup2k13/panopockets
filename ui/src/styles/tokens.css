@@ -1,0 +1,258 @@
+/* Adobe Spectrum / Workfront-aligned design tokens with modern color-scheme & forced-colors support */
+:root {
+  color-scheme: light dark;
+
+  /* Raw light palette */
+  --wf-bg-canvas-light: #f5f6f8;
+  --wf-bg-surface-light: #ffffff;
+  --wf-bg-subtle-light: #eef0f4;
+  --wf-bg-elevated-light: #ffffff;
+  --wf-bg-hover-light: #e7eaf0;
+  --wf-bg-selected-light: #e5effd;
+  --wf-border-light: #b8bec9;
+  --wf-border-subtle-light: #d5d9e2;
+  --wf-text-primary-light: #1a1d24;
+  --wf-text-secondary-light: #474f5e;
+  --wf-text-muted-light: #5c6576;
+
+  /* Spectrum accent & semantic light tokens (WCAG >= 4.5:1 text / >= 3:1 UI) */
+  --wf-accent-light: #0f5ec4;
+  --wf-accent-hover-light: #0b4a9c;
+  --wf-accent-text-light: #ffffff;
+  --wf-accent-soft-light: #e5effd;
+
+  --wf-green-bg-light: #e3f5ec;
+  --wf-green-fg-light: #0a5c36;
+  --wf-green-icon-light: #0e7a48;
+  --wf-green-border-light: #2b8a5b;
+
+  --wf-amber-bg-light: #fdf1d9;
+  --wf-amber-fg-light: #7a4600;
+  --wf-amber-icon-light: #a85f00;
+  --wf-amber-border-light: #b87300;
+
+  --wf-red-bg-light: #fde9e9;
+  --wf-red-fg-light: #8f1a1a;
+  --wf-red-icon-light: #b82121;
+  --wf-red-border-light: #c43131;
+
+  --wf-purple-bg-light: #f1eafc;
+  --wf-purple-fg-light: #4f228f;
+  --wf-purple-border-light: #7a45c7;
+
+  /* Raw dark palette */
+  --wf-bg-canvas-dark: #14171d;
+  --wf-bg-surface-dark: #1c2028;
+  --wf-bg-subtle-dark: #232833;
+  --wf-bg-elevated-dark: #262c38;
+  --wf-bg-hover-dark: #2e3544;
+  --wf-bg-selected-dark: #1a304d;
+  --wf-border-dark: #5c6578;
+  --wf-border-subtle-dark: #343b4a;
+  --wf-text-primary-dark: #f2f4f8;
+  --wf-text-secondary-dark: #c5ccd9;
+  --wf-text-muted-dark: #a3adbf;
+
+  --wf-accent-dark: #60a5fa;
+  --wf-accent-hover-dark: #85bbff;
+  --wf-accent-text-dark: #0a192e;
+  --wf-accent-soft-dark: #172b47;
+
+  --wf-green-bg-dark: #122e22;
+  --wf-green-fg-dark: #7de0ab;
+  --wf-green-icon-dark: #4cc986;
+  --wf-green-border-dark: #38a86c;
+
+  --wf-amber-bg-dark: #33240c;
+  --wf-amber-fg-dark: #ffcf70;
+  --wf-amber-icon-dark: #f2a93b;
+  --wf-amber-border-dark: #d98e1e;
+
+  --wf-red-bg-dark: #3a1618;
+  --wf-red-fg-dark: #ff9c9c;
+  --wf-red-icon-dark: #f06565;
+  --wf-red-border-dark: #d94c4c;
+
+  --wf-purple-bg-dark: #2a1c42;
+  --wf-purple-fg-dark: #cfb0ff;
+  --wf-purple-border-dark: #9769e0;
+
+  /* Active tokens with prefers-color-scheme fallback */
+  --wf-bg-canvas: var(--wf-bg-canvas-light);
+  --wf-bg-surface: var(--wf-bg-surface-light);
+  --wf-bg-subtle: var(--wf-bg-subtle-light);
+  --wf-bg-elevated: var(--wf-bg-elevated-light);
+  --wf-bg-hover: var(--wf-bg-hover-light);
+  --wf-bg-selected: var(--wf-bg-selected-light);
+  --wf-border: var(--wf-border-light);
+  --wf-border-subtle: var(--wf-border-subtle-light);
+  --wf-text-primary: var(--wf-text-primary-light);
+  --wf-text-secondary: var(--wf-text-secondary-light);
+  --wf-text-muted: var(--wf-text-muted-light);
+
+  --wf-accent: var(--wf-accent-light);
+  --wf-accent-hover: var(--wf-accent-hover-light);
+  --wf-accent-text: var(--wf-accent-text-light);
+  --wf-accent-soft: var(--wf-accent-soft-light);
+
+  --wf-green-bg: var(--wf-green-bg-light);
+  --wf-green-fg: var(--wf-green-fg-light);
+  --wf-green-icon: var(--wf-green-icon-light);
+  --wf-green-border: var(--wf-green-border-light);
+
+  --wf-amber-bg: var(--wf-amber-bg-light);
+  --wf-amber-fg: var(--wf-amber-fg-light);
+  --wf-amber-icon: var(--wf-amber-icon-light);
+  --wf-amber-border: var(--wf-amber-border-light);
+
+  --wf-red-bg: var(--wf-red-bg-light);
+  --wf-red-fg: var(--wf-red-fg-light);
+  --wf-red-icon: var(--wf-red-icon-light);
+  --wf-red-border: var(--wf-red-border-light);
+
+  --wf-purple-bg: var(--wf-purple-bg-light);
+  --wf-purple-fg: var(--wf-purple-fg-light);
+  --wf-purple-border: var(--wf-purple-border-light);
+
+  --wf-scrollbar-track: #e8eaef;
+  --wf-scrollbar-thumb: #697282;
+
+  /* Spacing & typography */
+  --wf-font-sans: "Adobe Clean", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --wf-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --wf-radius-sm: 4px;
+  --wf-radius-md: 8px;
+  --wf-radius-lg: 12px;
+  --wf-radius-pill: 999px;
+
+  --wf-space-1: 4px;
+  --wf-space-2: 8px;
+  --wf-space-3: 12px;
+  --wf-space-4: 16px;
+  --wf-space-5: 20px;
+  --wf-space-6: 24px;
+
+  --wf-focus-ring: 2px solid var(--wf-accent);
+
+  @media (prefers-color-scheme: dark) {
+    --wf-bg-canvas: var(--wf-bg-canvas-dark);
+    --wf-bg-surface: var(--wf-bg-surface-dark);
+    --wf-bg-subtle: var(--wf-bg-subtle-dark);
+    --wf-bg-elevated: var(--wf-bg-elevated-dark);
+    --wf-bg-hover: var(--wf-bg-hover-dark);
+    --wf-bg-selected: var(--wf-bg-selected-dark);
+    --wf-border: var(--wf-border-dark);
+    --wf-border-subtle: var(--wf-border-subtle-dark);
+    --wf-text-primary: var(--wf-text-primary-dark);
+    --wf-text-secondary: var(--wf-text-secondary-dark);
+    --wf-text-muted: var(--wf-text-muted-dark);
+
+    --wf-accent: var(--wf-accent-dark);
+    --wf-accent-hover: var(--wf-accent-hover-dark);
+    --wf-accent-text: var(--wf-accent-text-dark);
+    --wf-accent-soft: var(--wf-accent-soft-dark);
+
+    --wf-green-bg: var(--wf-green-bg-dark);
+    --wf-green-fg: var(--wf-green-fg-dark);
+    --wf-green-icon: var(--wf-green-icon-dark);
+    --wf-green-border: var(--wf-green-border-dark);
+
+    --wf-amber-bg: var(--wf-amber-bg-dark);
+    --wf-amber-fg: var(--wf-amber-fg-dark);
+    --wf-amber-icon: var(--wf-amber-icon-dark);
+    --wf-amber-border: var(--wf-amber-border-dark);
+
+    --wf-red-bg: var(--wf-red-bg-dark);
+    --wf-red-fg: var(--wf-red-fg-dark);
+    --wf-red-icon: var(--wf-red-icon-dark);
+    --wf-red-border: var(--wf-red-border-dark);
+
+    --wf-purple-bg: var(--wf-purple-bg-dark);
+    --wf-purple-fg: var(--wf-purple-fg-dark);
+    --wf-purple-border: var(--wf-purple-border-dark);
+
+    --wf-scrollbar-track: #1b1f27;
+    --wf-scrollbar-thumb: #7b8599;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --wf-bg-canvas: light-dark(var(--wf-bg-canvas-light), var(--wf-bg-canvas-dark));
+    --wf-bg-surface: light-dark(var(--wf-bg-surface-light), var(--wf-bg-surface-dark));
+    --wf-bg-subtle: light-dark(var(--wf-bg-subtle-light), var(--wf-bg-subtle-dark));
+    --wf-bg-elevated: light-dark(var(--wf-bg-elevated-light), var(--wf-bg-elevated-dark));
+    --wf-bg-hover: light-dark(var(--wf-bg-hover-light), var(--wf-bg-hover-dark));
+    --wf-bg-selected: light-dark(var(--wf-bg-selected-light), var(--wf-bg-selected-dark));
+    --wf-border: light-dark(var(--wf-border-light), var(--wf-border-dark));
+    --wf-border-subtle: light-dark(var(--wf-border-subtle-light), var(--wf-border-subtle-dark));
+    --wf-text-primary: light-dark(var(--wf-text-primary-light), var(--wf-text-primary-dark));
+    --wf-text-secondary: light-dark(var(--wf-text-secondary-light), var(--wf-text-secondary-dark));
+    --wf-text-muted: light-dark(var(--wf-text-muted-light), var(--wf-text-muted-dark));
+
+    --wf-accent: light-dark(var(--wf-accent-light), var(--wf-accent-dark));
+    --wf-accent-hover: light-dark(var(--wf-accent-hover-light), var(--wf-accent-hover-dark));
+    --wf-accent-text: light-dark(var(--wf-accent-text-light), var(--wf-accent-text-dark));
+    --wf-accent-soft: light-dark(var(--wf-accent-soft-light), var(--wf-accent-soft-dark));
+
+    --wf-green-bg: light-dark(var(--wf-green-bg-light), var(--wf-green-bg-dark));
+    --wf-green-fg: light-dark(var(--wf-green-fg-light), var(--wf-green-fg-dark));
+    --wf-green-icon: light-dark(var(--wf-green-icon-light), var(--wf-green-icon-dark));
+    --wf-green-border: light-dark(var(--wf-green-border-light), var(--wf-green-border-dark));
+
+    --wf-amber-bg: light-dark(var(--wf-amber-bg-light), var(--wf-amber-bg-dark));
+    --wf-amber-fg: light-dark(var(--wf-amber-fg-light), var(--wf-amber-fg-dark));
+    --wf-amber-icon: light-dark(var(--wf-amber-icon-light), var(--wf-amber-icon-dark));
+    --wf-amber-border: light-dark(var(--wf-amber-border-light), var(--wf-amber-border-dark));
+
+    --wf-red-bg: light-dark(var(--wf-red-bg-light), var(--wf-red-bg-dark));
+    --wf-red-fg: light-dark(var(--wf-red-fg-light), var(--wf-red-fg-dark));
+    --wf-red-icon: light-dark(var(--wf-red-icon-light), var(--wf-red-icon-dark));
+    --wf-red-border: light-dark(var(--wf-red-border-light), var(--wf-red-border-dark));
+
+    --wf-purple-bg: light-dark(var(--wf-purple-bg-light), var(--wf-purple-bg-dark));
+    --wf-purple-fg: light-dark(var(--wf-purple-fg-light), var(--wf-purple-fg-dark));
+    --wf-purple-border: light-dark(var(--wf-purple-border-light), var(--wf-purple-border-dark));
+
+    --wf-scrollbar-track: light-dark(#e8eaef, #1b1f27);
+    --wf-scrollbar-thumb: light-dark(#697282, #7b8599);
+  }
+
+  accent-color: var(--wf-accent);
+  scrollbar-color: var(--wf-scrollbar-thumb) var(--wf-scrollbar-track);
+}
+
+@media (forced-colors: active) {
+  :root {
+    --wf-bg-canvas: Canvas;
+    --wf-bg-surface: Canvas;
+    --wf-bg-subtle: Canvas;
+    --wf-bg-elevated: Canvas;
+    --wf-bg-hover: Highlight;
+    --wf-bg-selected: Highlight;
+    --wf-border: CanvasText;
+    --wf-border-subtle: CanvasText;
+    --wf-text-primary: CanvasText;
+    --wf-text-secondary: CanvasText;
+    --wf-text-muted: GrayText;
+    --wf-accent: Highlight;
+    --wf-accent-text: HighlightText;
+    --wf-green-border: CanvasText;
+    --wf-amber-border: CanvasText;
+    --wf-red-border: CanvasText;
+    --wf-purple-border: CanvasText;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--wf-scrollbar-track);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--wf-scrollbar-thumb);
+    border-radius: 999px;
+  }
+}

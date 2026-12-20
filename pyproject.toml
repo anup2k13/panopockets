@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "panopockets"
+version = "0.1.0"
+description = "Enterprise-governed, always-on personal AI assistant with encrypted user-owned vault, polling-only Workfront sync, Work IQ MCP proxy, and Workfront Spectrum A2UI."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.6",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "httpx>=0.27",
+    "cryptography>=43.0",
+    "truststore>=0.9",
+    "pyyaml>=6.0",
+    "langgraph>=0.2",
+    "mcp>=1.0",
+    "keyring>=25.0",
+    "aiosqlite>=0.20",
+    "typer>=0.12",
+    "python-multipart>=0.0.37",
+]
+
+[project.optional-dependencies]
+copilot = [
+    "microsoft-copilot-sdk>=2.0",
+]
+deepagents = [
+    "deepagents>=0.1",
+]
+desktop = [
+    "rumps>=0.4; sys_platform == 'darwin'",
+    "pystray>=0.19; sys_platform != 'darwin'",
+    "pillow>=10.0; sys_platform != 'darwin'",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+    "respx>=0.21",
+]
+
+[project.scripts]
+panopockets = "panopockets.cli:main"
+panopockets-admin = "panopockets.control_plane.cli:main"
+panopockets-sandbox = "panopockets.sandbox.run_sandbox:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["panopockets"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

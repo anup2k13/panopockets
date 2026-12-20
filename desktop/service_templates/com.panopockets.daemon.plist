@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  PanoPockets Always-On Local Daemon — macOS launchd LaunchAgent template.
+
+  Install per-user to:
+    ~/Library/LaunchAgents/com.panopockets.daemon.plist
+
+  Before loading, substitute placeholders (done by `panopockets service install`
+  or MDM packaging):
+    __PANOPOCKETS_BIN__   Absolute path to the signed `panopockets` binary
+    __HOME_DIR__          User home directory (e.g., /Users/alice)
+
+  Load / unload:
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.panopockets.daemon.plist
+    launchctl bootout   gui/$(id -u)/com.panopockets.daemon
+
+  App Nap Awareness:
+    ProcessType is set to "Standard" with LowPriorityIO=false and
+    LowPriorityBackgroundIO=false (avoiding "Background" QoS timer coalescing
+    that can stall the 60s Workfront polling loop). For packaged builds, the
+    daemon also handles NSProcessInfo wake notifications so missed sync ticks
+    coalesce cleanly on sleep/wake instead of bursting.
+
+  Security invariants:
+    - ZERO secrets or IPC tokens in ProgramArguments or EnvironmentVariables.
+    - IPC uses ~/.panopockets/run/daemon.sock (0600) with per-launch CSPRNG token.
+    - Corporate TLS CA paths (NODE_EXTRA_CA_CERTS) are supplied via MDM profile
+      or signed control plane metadata, never by disabling TLS verification.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.panopockets.daemon</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>__PANOPOCKETS_BIN__</string>
+    <string>daemon</string>
+    <string>run</string>
+    <string>--service</string>
+    <string>launchd</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>__HOME_DIR__/.panopockets</string>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <!-- Keep running across crashes/non-zero exits, but respect clean stop. -->
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+    <key>Crashed</key>
+    <true/>
+  </dict>
+
+  <!-- Prevent rapid crash-loop CPU storms. -->
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+
+  <!-- Allow time for graceful SQLite WAL flush, child shutdown & memory wipe. -->
+  <key>ExitTimeOut</key>
+  <integer>30</integer>
+
+  <!-- Restrict file permissions created by daemon (owner-only). -->
+  <key>Umask</key>
+  <integer>63</integer><!-- octal 0077 -->
+
+  <!-- App Nap awareness: avoid "Background" QoS throttling of 60s poll timers. -->
+  <key>ProcessType</key>
+  <string>Standard</string>
+  <key>LegacyTimers</key>
+  <false/>
+  <key>LowPriorityIO</key>
+  <false/>
+  <key>LowPriorityBackgroundIO</key>
+  <false/>
+  <key>AbandonProcessGroup</key>
+  <false/>
+
+  <!-- Limit open file descriptors for SQLite WAL pool, UDS & child subprocesses. -->
+  <key>SoftResourceLimits</key>
+  <dict>
+    <key>NumberOfFiles</key>
+    <integer>4096</integer>
+  </dict>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PYTHONUNBUFFERED</key>
+    <string>1</string>
+    <key>PANOPOCKETS_SERVICE_MODE</key>
+    <string>launchd</string>
+    <key>PANOPOCKETS_UDS_ENABLED</key>
+    <string>1</string>
+    <!-- Enterprise TLS / proxy (uncomment or inject via MDM managed config):
+    <key>NODE_EXTRA_CA_CERTS</key>
+    <string>/Library/Application Support/EnterprisePKI/corp-root-ca.pem</string>
+    <key>NO_PROXY</key>
+    <string>127.0.0.1,localhost,::1</string>
+    -->
+  </dict>
+
+  <!-- Daemon logs are sanitized and contain ZERO plaintext user payloads/canaries. -->
+  <key>StandardOutPath</key>
+  <string>__HOME_DIR__/Library/Logs/PanoPockets/daemon.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME_DIR__/Library/Logs/PanoPockets/daemon.err.log</string>
+
+  <!-- Restrict to interactive Aqua GUI session (required for Keychain ACL & sleep/wake). -->
+  <key>LimitLoadToSessionType</key>
+  <array>
+    <string>Aqua</string>
+  </array>
+</dict>
+</plist>
